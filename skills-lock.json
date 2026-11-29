@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "skills": {
+    "vite-react-best-practices": {
+      "source": "claudiocebpaz/vite-react-best-practices",
+      "ref": "e53dd6fcf06a3566b17cca33bfa4137bc3a81c81",
+      "commit": "e53dd6fcf06a3566b17cca33bfa4137bc3a81c81",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "71c873b3bb54740d1c810851ac1a99107b8de619eb374cb83938641ae88a2d76",
+      "installMode": "copy"
+    }
+  }
+}
