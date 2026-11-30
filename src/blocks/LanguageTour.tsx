@@ -1,10 +1,17 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { TOUR } from '../content/site'
 import CodeCard from '../components/CodeCard'
 
 function LanguageTour() {
   const [tourId, setTourId] = useState<string>(TOUR[0].id)
+  const tabsRef = useRef<Array<HTMLButtonElement | null>>([])
   const current = TOUR.find((item) => item.id === tourId) ?? TOUR[0]
+
+  const selectAt = (index: number) => {
+    const next = (index + TOUR.length) % TOUR.length
+    setTourId(TOUR[next].id)
+    tabsRef.current[next]?.focus()
+  }
 
   return (
     <section className="section shell section--band section--band-surface" id="language">
@@ -12,18 +19,44 @@ function LanguageTour() {
         <h2>The Interpreter</h2>
         <p className="section-lead">
           Framyr keeps a single environment and executor for files, element bodies,
-          control flow, and the REPL. These are the pieces you will use most.
+          functions, control flow, and the REPL. These are the pieces you will use most.
         </p>
       </div>
 
       <div className="tour" data-reveal>
-        <div className="tour-tabs" role="tablist" aria-label="Language topics">
-          {TOUR.map((item) => (
+        <div
+          className="tour-tabs"
+          role="tablist"
+          aria-label="Language topics"
+          onKeyDown={(event) => {
+            const index = TOUR.findIndex((item) => item.id === tourId)
+            if (event.key === 'ArrowRight') {
+              event.preventDefault()
+              selectAt(index + 1)
+            } else if (event.key === 'ArrowLeft') {
+              event.preventDefault()
+              selectAt(index - 1)
+            } else if (event.key === 'Home') {
+              event.preventDefault()
+              selectAt(0)
+            } else if (event.key === 'End') {
+              event.preventDefault()
+              selectAt(TOUR.length - 1)
+            }
+          }}
+        >
+          {TOUR.map((item, index) => (
             <button
               type="button"
               role="tab"
               key={item.id}
+              id={`tour-tab-${item.id}`}
               aria-selected={tourId === item.id}
+              aria-controls={`tour-panel-${item.id}`}
+              tabIndex={tourId === item.id ? 0 : -1}
+              ref={(node) => {
+                tabsRef.current[index] = node
+              }}
               className={tourId === item.id ? 'is-active' : ''}
               onClick={() => setTourId(item.id)}
             >
@@ -32,7 +65,13 @@ function LanguageTour() {
           ))}
         </div>
 
-        <div className="tour-body">
+        <div
+          className="tour-body"
+          role="tabpanel"
+          id={`tour-panel-${current.id}`}
+          aria-labelledby={`tour-tab-${current.id}`}
+          tabIndex={0}
+        >
           <div className="tour-copy">
             <h3>{current.title}</h3>
             <p>{current.body}</p>
