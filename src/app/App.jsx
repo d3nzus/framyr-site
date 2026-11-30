@@ -10,7 +10,6 @@ import LanguageTour from '../blocks/LanguageTour'
 import Overview from '../blocks/Overview'
 import Pipeline from '../blocks/Pipeline'
 import Quickstart from '../blocks/Quickstart'
-import Roadmap from '../blocks/Roadmap'
 
 function App() {
   useReveal()
@@ -27,7 +26,6 @@ function App() {
         <Quickstart />
         <LanguageTour />
         <Examples />
-        <Roadmap />
         <DocsCta />
       </main>
       <Footer />
