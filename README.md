@@ -1,6 +1,6 @@
 # Framyr — website
 
-The static marketing site for [Framyr](https://github.com/Romyr05/cmsc124-Interpreter), an
+The static site for [Framyr](https://github.com/Romyr05/cmsc124-Interpreter), an
 imperative DSL for constructing HTML from GUI components.
 
 ## Stack
