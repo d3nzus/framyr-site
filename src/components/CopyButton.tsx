@@ -1,10 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 
-function CopyButton({ text }) {
-  const [copied, setCopied] = useState(false)
-  const timer = useRef(null)
+interface CopyButtonProps {
+  text: string
+}
 
-  useEffect(() => () => clearTimeout(timer.current), [])
+function CopyButton({ text }: CopyButtonProps) {
+  const [copied, setCopied] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => () => {
+    if (timer.current !== null) clearTimeout(timer.current)
+  }, [])
 
   async function copy() {
     try {
@@ -21,7 +27,7 @@ function CopyButton({ text }) {
         area.remove()
       }
       setCopied(true)
-      clearTimeout(timer.current)
+      if (timer.current !== null) clearTimeout(timer.current)
       timer.current = setTimeout(() => setCopied(false), 1600)
     } catch {
       setCopied(false)

@@ -3,8 +3,8 @@ import { TOUR } from '../content/site'
 import CodeCard from '../components/CodeCard'
 
 function LanguageTour() {
-  const [tourId, setTourId] = useState(TOUR[0].id)
-  const current = TOUR.find((item) => item.id === tourId)
+  const [tourId, setTourId] = useState<string>(TOUR[0].id)
+  const current = TOUR.find((item) => item.id === tourId) ?? TOUR[0]
 
   return (
     <section className="section shell section--band section--band-surface" id="language">

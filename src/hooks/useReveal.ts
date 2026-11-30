@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 
 function useReveal() {
   useEffect(() => {
-    const items = document.querySelectorAll('[data-reveal]')
+    const items = document.querySelectorAll<HTMLElement>('[data-reveal]')
     if (!('IntersectionObserver' in window)) {
       items.forEach((item) => item.classList.add('is-visible'))
       return undefined

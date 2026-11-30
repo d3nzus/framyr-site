@@ -1,7 +1,19 @@
+import type { ReactNode } from 'react'
 import { escapeHtml, highlightFramyr } from '../lib/highlight'
 import CopyButton from './CopyButton'
 
-function CodeCard({ code, file, lang = 'fmyr', tone = 'dark', footer }) {
+export type CodeCardLang = 'fmyr' | 'html'
+export type CodeCardTone = 'dark' | 'paper'
+
+interface CodeCardProps {
+  code: string
+  file: string
+  lang?: CodeCardLang
+  tone?: CodeCardTone
+  footer?: ReactNode
+}
+
+function CodeCard({ code, file, lang = 'fmyr', tone = 'dark', footer }: CodeCardProps) {
   const lines = code.split('\n')
   return (
     <div className={`code-card code-card--${tone}`}>

@@ -8,20 +8,20 @@ const ATTRIBUTES = new Set([
   'border', 'color', 'on_click', 'title', 'lang',
 ])
 
-export function escapeHtml(value) {
+export function escapeHtml(value: string): string {
   return value
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
 }
 
-export function highlightFramyr(line) {
+export function highlightFramyr(line: string): string {
   const pattern =
     /(#[^\n]*)|("(?:[^"\\\n]|\\.)*")|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)|([^\s\w])/g
   let html = ''
   let last = 0
-  let match
-  while ((match = pattern.exec(line))) {
+  let match: RegExpExecArray | null
+  while ((match = pattern.exec(line)) !== null) {
     html += escapeHtml(line.slice(last, match.index))
     const text = match[0]
     let kind = ''

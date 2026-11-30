@@ -2,7 +2,53 @@ export const REPO = 'https://github.com/Romyr05/cmsc124-Interpreter'
 export const MARK = `${import.meta.env.BASE_URL}favicon.png`
 export const YEAR = 2026
 
-export const NAV_LINKS = [
+export interface NavLink {
+  label: string
+  href: string
+}
+
+export interface Feature {
+  number: string
+  title: string
+  body: string
+}
+
+export interface PipelineStep {
+  label: string
+  note: string
+}
+
+export interface TourItem {
+  id: string
+  tab: string
+  title: string
+  body: string
+  points: string[]
+  code: string
+  file: string
+  result: string
+}
+
+export type Command = [cmd: string, description: string]
+
+export interface Example {
+  file: string
+  title: string
+  blurb: string
+  code: string
+}
+
+export interface SiteLink {
+  label: string
+  href: string
+}
+
+export interface Creator {
+  name: string
+  href: string
+}
+
+export const NAV_LINKS: NavLink[] = [
   { label: 'Overview', href: '#overview' },
   { label: 'Language', href: '#language' },
   { label: 'Examples', href: '#examples' },
@@ -67,7 +113,7 @@ export const OVERVIEW_OUTPUT = `<!DOCTYPE html>
   </body>
 </html>`
 
-export const FEATURES = [
+export const FEATURES: Feature[] = [
   {
     number: '01',
     title: 'Imperative by design',
@@ -90,7 +136,7 @@ export const FEATURES = [
   },
 ]
 
-export const PIPELINE = [
+export const PIPELINE: PipelineStep[] = [
   { label: 'program.fmyr', note: 'source' },
   { label: 'Scanner', note: 'tokens' },
   { label: 'Parser', note: 'tree' },
@@ -98,7 +144,7 @@ export const PIPELINE = [
   { label: 'page.html', note: 'output' },
 ]
 
-export const TOUR = [
+export const TOUR: TourItem[] = [
   {
     id: 'bindings',
     tab: 'Bindings',
@@ -180,7 +226,7 @@ render(div() {
   },
 ]
 
-export const COMMANDS = [
+export const COMMANDS: Command[] = [
   ['./run <file>', 'Execute a program. Only print() and top-level elements produce output.'],
   ['./run --tokenize <file>', 'Dump the token stream with kinds, lexemes, and lines.'],
   ['./run --parse <file>', 'Print the parsed tree without executing anything.'],
@@ -197,7 +243,7 @@ export const CLONE_STEPS = [
 
 export const CLONE_OUTPUT = 'Rendered examples/interactive.html'
 
-export const EXAMPLES = [
+export const EXAMPLES: Example[] = [
   {
     file: 'scoped-button.fmyr',
     title: 'Shadowing without surprises',
@@ -233,13 +279,13 @@ render(div() {
   },
 ]
 
-export const PROJECT_LINKS = [
+export const PROJECT_LINKS: SiteLink[] = [
   { label: 'Repository', href: REPO },
   { label: 'README', href: `${REPO}#readme` },
   { label: 'Examples', href: `${REPO}/tree/main/examples` },
 ]
 
-export const CREATORS = [
+export const CREATORS: Creator[] = [
   { name: 'Renz Fredrick Banas', href: 'https://github.com/d3nzus' },
   { name: 'John Romyr Lopez', href: 'https://github.com/romyr05' },
 ]

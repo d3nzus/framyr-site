@@ -6,6 +6,7 @@ imperative DSL for constructing HTML from GUI components.
 ## Stack
 
 - React 19 + Vite 8
+- TypeScript (strict mode, checked with `tsc --noEmit`)
 - Plain CSS (design tokens in `src/styles/global.css`, page styles in `src/styles/app.css`)
 - No runtime dependencies beyond React
 
@@ -14,12 +15,13 @@ imperative DSL for constructing HTML from GUI components.
 ```bash
 npm install
 npm run dev
+npm run typecheck # type-checks the project without emitting files
 ```
 
 ## Build
 
 ```bash
-npm run build     # writes static files to dist/
+npm run build     # type-checks, then writes static files to dist/
 npm run preview   # serves the production build locally
 ```
 
@@ -32,16 +34,16 @@ works from a subdirectory.
 ```
 src/
   app/
-    App.jsx          page composition
-    main.jsx         application entry point
+    App.tsx          page composition
+    main.tsx         application entry point
   blocks/            page sections (Hero, Overview, Features, ...)
   components/        reusable UI (Header, CodeCard, icons, ...)
   content/
-    site.js          site copy, navigation, examples, and constants
+    site.ts          site copy, navigation, examples, and constants
   hooks/
-    useReveal.js     scroll-reveal behavior
+    useReveal.ts     scroll-reveal behavior
   lib/
-    highlight.js     Framyr syntax highlighting
+    highlight.ts     Framyr syntax highlighting
   styles/
     global.css       design tokens, fonts, and global reset
     app.css          section and component styles
@@ -56,7 +58,7 @@ public/
 
 Language details and examples are taken from the interpreter repository's
 README and `examples/` directory. If the language changes, update `TOUR` and
-`EXAMPLES` in `src/content/site.js`.
+`EXAMPLES` in `src/content/site.ts`.
 
 ## Credits
 
