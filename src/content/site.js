@@ -233,14 +233,6 @@ render(div() {
   },
 ]
 
-export const ROADMAP = [
-  'Functions, closures, and return values',
-  'The remaining events: on_hover, on_change, on_submit, on_focus, on_blur',
-  'More of the catalog: input, checkbox, radio, slider, dropdown, icon, list, grid, row, column',
-  'Styling attributes beyond color — align, padding, margin, sizing, border',
-  'Line-numbered parser diagnostics and multi-line REPL input',
-]
-
 export const PROJECT_LINKS = [
   { label: 'Repository', href: REPO },
   { label: 'README', href: `${REPO}#readme` },

@@ -10,7 +10,6 @@ function Features() {
       <div className="feature-grid">
         {FEATURES.map((feature) => (
           <article className="feature-card" key={feature.number} data-reveal>
-            <span className="feature-number">{feature.number}</span>
             <h3>{feature.title}</h3>
             <p><RichText text={feature.body} /></p>
           </article>

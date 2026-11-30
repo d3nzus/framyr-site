@@ -453,7 +453,6 @@
 
 .section-head h2,
 .start-grid h2,
-.roadmap-copy h2,
 .docs-copy h2 {
   font-family: var(--display);
   font-size: clamp(2.1rem, 4vw, 3.35rem);
@@ -1361,37 +1360,7 @@
   color: var(--salmon-deep);
 }
 
-/* ---------- roadmap ---------- */
-
-.section--split {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 64px;
-  align-items: start;
-}
-
-.roadmap-list {
-  border-top: 1px solid var(--line);
-}
-
-.roadmap-list li {
-  display: flex;
-  gap: 18px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink-soft);
-  font-size: 0.98rem;
-  line-height: 1.45;
-}
-
-.roadmap-list span {
-  flex: 0 0 auto;
-  color: var(--salmon-deep);
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  padding-top: 0.28em;
-}
+/* ---------- text link ---------- */
 
 .text-link {
   display: inline-flex;
@@ -1419,16 +1388,17 @@
 
 .docs-panel {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 40px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  padding: 48px;
+  gap: 40px;
+  padding: 56px 48px;
   border-radius: 28px;
   overflow: hidden;
   background: var(--ink);
   color: var(--paper);
   box-shadow: var(--shadow-lift);
+  text-align: center;
 }
 
 .docs-blob {
@@ -1460,6 +1430,10 @@
 .docs-copy {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
 .docs-copy h2 {
@@ -1467,7 +1441,7 @@
 }
 
 .docs-copy > p {
-  max-width: 34rem;
+  max-width: 36rem;
   margin-top: 16px;
   color: rgba(248, 247, 243, 0.7);
   font-size: 0.98rem;
@@ -1477,6 +1451,8 @@
 .docs-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
   gap: 10px;
   margin-top: 28px;
 }
@@ -1484,11 +1460,13 @@
 .docs-card {
   position: relative;
   z-index: 1;
+  width: min(620px, 100%);
   padding: 20px;
   border: 1px solid rgba(248, 247, 243, 0.14);
   border-radius: 18px;
   background: rgba(248, 247, 243, 0.05);
   backdrop-filter: blur(4px);
+  text-align: left;
 }
 
 .doc-line {
@@ -1636,8 +1614,7 @@
     grid-column: span 2;
   }
 
-  .start-grid,
-  .section--split {
+  .start-grid {
     gap: 40px;
   }
 
@@ -1699,9 +1676,7 @@
   }
 
   .demo-split,
-  .start-grid,
-  .section--split,
-  .docs-panel {
+  .start-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1721,10 +1696,6 @@
 
   .tour-body {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .section--split {
-    gap: 28px;
   }
 
   .docs-panel {

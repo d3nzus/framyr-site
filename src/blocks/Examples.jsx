@@ -9,7 +9,7 @@ function Examples() {
       </div>
 
       <div className="example-grid">
-        {EXAMPLES.map((example, index) => (
+        {EXAMPLES.map((example) => (
           <a
             className="example-card"
             key={example.file}
@@ -18,7 +18,6 @@ function Examples() {
             rel="noreferrer"
             data-reveal
           >
-            <span className="example-index">{String(index + 1).padStart(2, '0')}</span>
             <h3>{example.title}</h3>
             <p>{example.blurb}</p>
             <pre className="example-code" aria-hidden="true">{example.code.split('\n').slice(0, 4).join('\n')}</pre>
