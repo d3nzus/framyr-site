@@ -1,6 +1,6 @@
 # Framyr — website
 
-The static site for [Framyr](https://github.com/Romyr05/cmsc124-Interpreter), an
+The static site for [Framyr](https://github.com/Romyr05/framyr), an
 imperative DSL for constructing HTML from GUI components.
 
 ## Stack
@@ -57,8 +57,10 @@ public/
 ## Content sources
 
 Language details and examples are taken from the interpreter repository's
-README and `examples/` directory. If the language changes, update `TOUR` and
-`EXAMPLES` in `src/content/site.ts`.
+README and `examples/` directory. If the language changes, update `FEATURES`,
+`TOUR`, and `EXAMPLES` in `src/content/site.ts`. The site currently covers
+functions and closures, `const`, string interpolation, the truthiness rule,
+styling attributes and `stylesheet()`, and the native form/layout components.
 
 ## Credits
 
