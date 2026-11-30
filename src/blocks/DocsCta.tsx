@@ -24,9 +24,9 @@ function DocsCta() {
         </div>
         <div className="docs-card">
           <div className="doc-line"><span>program</span><code>→ statements</code></div>
-          <div className="doc-line"><span>statement</span><code>→ let · if · while · print · render</code></div>
+          <div className="doc-line"><span>statement</span><code>→ let · const · function · if · while · render</code></div>
           <div className="doc-line"><span>element</span><code>→ name ( attrs ) {'{ body }'}</code></div>
-          <div className="doc-line"><span>expression</span><code>→ literals · names · elements</code></div>
+          <div className="doc-line"><span>expression</span><code>→ literals · names · calls · elements</code></div>
           <div className="doc-line"><span>output</span><code>→ .html + stdout</code></div>
         </div>
       </div>

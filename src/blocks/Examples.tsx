@@ -1,6 +1,14 @@
 import { EXAMPLES, REPO } from '../content/site'
 import ArrowIcon from '../components/ArrowIcon'
 
+function previewLines(code: string, limit = 4): string {
+  const lines = code
+    .split('\n')
+    .map((line) => line.trimEnd())
+    .filter((line) => line.trim() !== '' && !line.trimStart().startsWith('#'))
+  return lines.slice(0, limit).join('\n')
+}
+
 function Examples() {
   return (
     <section className="section shell section--band section--band-cream" id="examples">
@@ -20,7 +28,7 @@ function Examples() {
           >
             <h3>{example.title}</h3>
             <p>{example.blurb}</p>
-            <pre className="example-code" aria-hidden="true">{example.code.split('\n').slice(0, 4).join('\n')}</pre>
+            <pre className="example-code" aria-hidden="true">{previewLines(example.code)}</pre>
             <span className="example-link">
               <code>{example.file}</code>
               <ArrowIcon size={16} />

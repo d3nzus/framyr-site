@@ -1,4 +1,4 @@
-import { CLONE_OUTPUT, CLONE_STEPS, COMMANDS } from '../content/site'
+import { CLONE_OUTPUT, CLONE_STEPS, COMMANDS, EXTENSION_COMMAND } from '../content/site'
 import CopyButton from '../components/CopyButton'
 
 function Quickstart() {
@@ -28,6 +28,9 @@ function Quickstart() {
             <span className="terminal-line terminal-out">{CLONE_OUTPUT}</span>
           </pre>
           <p className="terminal-note">Requires Rust, Cargo, and Bash.</p>
+          <p className="terminal-note">
+            Optional editor support: <code>{EXTENSION_COMMAND}</code>
+          </p>
         </div>
       </div>
 
