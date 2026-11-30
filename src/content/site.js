@@ -29,8 +29,43 @@ div(color = shade) {
 }
 print(shade)`
 
-export const DEMO_OUTPUT = `<!DOCTYPE html><html lang="html"><head></head><body><div style="color:blue;">Choose an action: <button style="color:red;">Submit</button></div></body></html>
-blue`
+export const OVERVIEW_SOURCE = `let accent = "coral"
+let hello = script() { "alert('Hello!')" }
+
+let hero = div(class = "hero") {
+  text() { "A new way to " }
+  text() { "frame your GUI" }
+  par() { "Framyr is an imperative GUI language made in Rust." }
+
+  div(class = "actions") {
+    button(on_click = hello) { "Get started" }
+    button(color = accent) { "Read the docs" }
+  }
+}
+
+render(hero, title = "Framyr", lang = "en")`
+
+export const OVERVIEW_OUTPUT = `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Framyr</title>
+  </head>
+  <body>
+    <div class="hero">
+      <h1>A new way to </h1>
+      <h1>frame your GUI</h1>
+      <p>Framyr is an imperative GUI language made in Rust.</p>
+      <div class="actions">
+        <button onclick="alert('Hello!')">
+          Get started
+        </button>
+        <button style="color:coral;">
+          Read the docs
+        </button>
+      </div>
+    </div>
+  </body>
+</html>`
 
 export const FEATURES = [
   {
