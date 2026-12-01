@@ -56,6 +56,14 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'Playground', to: '/playground' },
 ]
 
+export const HERO_WORDS = [
+  'projects',
+  'pages',
+  'ideas',
+  'interfaces',
+  'work',
+]
+
 export const HERO_CODE = `const title = "Hello, Framyr"
 
 function card(name) {

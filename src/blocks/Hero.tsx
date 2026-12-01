@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
-import { HERO_CODE } from '../content/site'
+import { HERO_CODE, HERO_WORDS } from '../content/site'
 import ArrowIcon from '../components/ArrowIcon'
 import CodeCard from '../components/CodeCard'
+import TypingWord from '../components/TypingWord'
 
 function Hero() {
   return (
@@ -83,7 +84,8 @@ function Hero() {
 
       <div className="hero-copy" data-reveal>
         <h1>
-          Frame your projects with <span className="accent-word">Framyr</span>
+          Frame your<br /> <TypingWord words={HERO_WORDS} /><br /> with{' '}
+          <span className="accent-word">Framyr</span>
         </h1>
         <p className="hero-lead">
           Framyr is an imperative DSL for constructing HTML from GUI components. Written in Rust.

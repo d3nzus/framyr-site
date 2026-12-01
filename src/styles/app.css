@@ -273,6 +273,28 @@
   transform: rotate(-1.5deg);
 }
 
+.typing-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.typing-word-caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.76em;
+  margin-left: 0.08em;
+  border-radius: 999px;
+  background: var(--salmon-bright);
+  vertical-align: -0.05em;
+  animation: typing-caret-blink 1s step-end infinite;
+}
+
+@keyframes typing-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 .hero-lead {
   margin-top: 26px;
   max-width: 33rem;
@@ -1608,6 +1630,10 @@
   [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+
+  .typing-word-caret {
+    animation: none;
   }
 }
 
