@@ -58,7 +58,7 @@ src/
   blocks/            landing page sections (Hero, Overview, Features, ...)
   components/        reusable UI (Header, CodeCard, icons, ...)
   content/
-    site.ts          site copy, navigation, examples, and constants
+    site.ts          site copy, navigation, and constants
     docs.ts          documentation chapters (DOCS_CHAPTERS)
   framyr-wasm/       generated WASM interpreter used by the playground
   hooks/
@@ -97,9 +97,9 @@ public/
 ## Content sources
 
 Language details and examples are taken from the interpreter repository's
-README and `examples/` directory. If the language changes, update `FEATURES`,
-`TOUR`, and `EXAMPLES` in `src/content/site.ts`, and `DOCS_CHAPTERS` in
-`src/content/docs.ts`. The site currently covers
+README and `examples/` directory. If the language changes, update `FEATURES`
+in `src/content/site.ts` and `DOCS_CHAPTERS` in `src/content/docs.ts`. The site
+currently covers
 functions and closures, `const`, string interpolation, the truthiness rule,
 styling attributes and `stylesheet()`, and the native form/layout components.
 
