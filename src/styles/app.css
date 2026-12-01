@@ -1906,3 +1906,348 @@
     gap: 24px;
   }
 }
+
+/* ---------- interior pages ---------- */
+
+.page-head {
+  padding-block: 76px 36px;
+  max-width: 860px;
+}
+
+.page-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue-deep);
+}
+
+.page-head h1 {
+  margin-top: 14px;
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.page-head .section-lead {
+  max-width: 44rem;
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* ---------- docs page ---------- */
+
+.doc-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.doc-toc a {
+  padding: 7px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.84rem;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.doc-toc a:hover {
+  border-color: var(--blue);
+  color: var(--blue-deep);
+  transform: translateY(-1px);
+}
+
+.doc-topics {
+  display: grid;
+  gap: 72px;
+  padding-bottom: 104px;
+}
+
+.doc-topic {
+  display: grid;
+  gap: 18px;
+  max-width: 920px;
+  scroll-margin-top: 96px;
+}
+
+.doc-topic h2 {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.doc-body {
+  max-width: 46rem;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.doc-points {
+  display: grid;
+  gap: 9px;
+  max-width: 46rem;
+}
+
+.doc-points li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--ink-soft);
+}
+
+.doc-points li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--salmon-bright);
+}
+
+.doc-topic .code-card {
+  margin-top: 6px;
+}
+
+/* ---------- playground page ---------- */
+
+.playground {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  padding-bottom: 104px;
+}
+
+.playground-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.playground-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: #041e27;
+  color: #9db3ba;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+
+.playground-run {
+  padding: 5px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.playground-run:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.playground-run:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.playground-status {
+  color: #6f8a92;
+}
+
+.playground-editor {
+  flex: 1;
+  min-height: 440px;
+  padding: 18px;
+  border: 0;
+  resize: vertical;
+  background: #04222c;
+  color: #e6edef;
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  line-height: 1.72;
+  tab-size: 2;
+}
+
+.playground-editor:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+
+.playground-preview {
+  flex: 1;
+  width: 100%;
+  min-height: 440px;
+  border: 0;
+  background: #fff;
+}
+
+.playground-empty {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 440px;
+  padding: 24px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.playground-output {
+  max-height: 160px;
+  margin: 0;
+  padding: 12px 16px;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.playground-output--error {
+  background: #fbeae8;
+  color: var(--salmon-deep);
+}
+
+@media (max-width: 900px) {
+  .playground {
+    grid-template-columns: 1fr;
+  }
+
+  .playground-editor,
+  .playground-preview,
+  .playground-empty {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 720px) {
+  .page-head {
+    padding-block: 52px 28px;
+  }
+
+  .doc-topics {
+    gap: 56px;
+    padding-bottom: 80px;
+  }
+}
+
+/* ---------- docs previews and subsections ---------- */
+
+.doc-sections {
+  display: grid;
+  gap: 52px;
+  margin-top: 12px;
+}
+
+.doc-subtoc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.doc-subtoc a {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.78rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.doc-subtoc a:hover {
+  border-color: var(--blue);
+  color: var(--blue-deep);
+}
+
+.doc-section {
+  display: grid;
+  gap: 16px;
+  scroll-margin-top: 96px;
+}
+
+.doc-section h3 {
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.doc-preview {
+  margin: 4px 0 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.doc-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: #041e27;
+  color: #9db3ba;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+}
+
+.doc-preview-label {
+  margin-left: auto;
+  color: #6f8a92;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.doc-preview-frame {
+  display: block;
+  width: 100%;
+  height: 220px;
+  border: 0;
+  background: #fff;
+}
+
+.doc-preview-caption {
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+}

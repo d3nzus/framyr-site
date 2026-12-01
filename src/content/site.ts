@@ -4,7 +4,7 @@ export const YEAR = 2026
 
 export interface NavLink {
   label: string
-  href: string
+  to: string
 }
 
 export interface Feature {
@@ -49,10 +49,11 @@ export interface Creator {
 }
 
 export const NAV_LINKS: NavLink[] = [
-  { label: 'Overview', href: '#overview' },
-  { label: 'Language', href: '#language' },
-  { label: 'Examples', href: '#examples' },
-  { label: 'Docs', href: '#docs' },
+  { label: 'Overview', to: '/#overview' },
+  { label: 'Language', to: '/#language' },
+  { label: 'Examples', to: '/#examples' },
+  { label: 'Docs', to: '/docs' },
+  { label: 'Playground', to: '/playground' },
 ]
 
 export const HERO_CODE = `const title = "Hello, Framyr"

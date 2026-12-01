@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { HERO_CODE } from '../content/site'
 import ArrowIcon from '../components/ArrowIcon'
 import CodeCard from '../components/CodeCard'
@@ -88,11 +89,11 @@ function Hero() {
           Framyr is an imperative DSL for constructing HTML from GUI components. Written in Rust.
         </p>
         <div className="hero-actions">
-          <a className="button" href="#start">
-            Start building
+          <Link className="button" to="/playground">
+            Try it out
             <ArrowIcon />
-          </a>
-          <a className="button button--outline" href="#language">Explore the language</a>
+          </Link>
+          <Link className="button button--outline" to="/docs">Explore the language</Link>
         </div>
       </div>
 
